@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour and Travels Online Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">TravelMate</div>
+        <ul>
+           <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+    </nav>
+
+   
+  
+  
+
+<!-- Hero Section -->
+<header id="gallery-section">
+    <h1>Explore Our Travel Gallery</h1>
+    
+    <p>Get inspired by the stunning destinations you can visit with our travel packages.</p>
+</header>
+
+<!-- Travel Gallery -->
+<section>
+    <h2>Destination Highlights</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="img/imng of gallery-1.jpg" alt="Beautiful Beach">
+            <div class="overlay">
+                <h3>Beautiful Beach</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="img/img of gallery-2.jpg" alt="Mountain Adventure">
+            <div class="overlay">
+                <h3>Mountain Adventure</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="img/img of gallery-3.jpg" alt="Historical Landmark">
+            <div class="overlay">
+                <h3>Historical Landmark</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="img/img of gallery-4.webp" alt="Tropical Island">
+            <div class="overlay">
+                <h3>Tropical Island</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="img/img of gallery-5.jpg" alt="City Escape">
+            <div class="overlay">
+                <h3>City Escape</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="img/img of gallery-6.avif" alt="Desert Safari">
+            <div class="overlay">
+                <h3>Desert Safari</h3>
+            </div>
+        </div>
+    </div>
+</section>
+    <br>
+
+   <!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <!-- Company Info -->
+            <div class="col">
+                <h4>About Us</h4>
+                <p>We are TravelMate, your reliable travel partner offering online bookings for tours, hotels, and adventure experiences around the world.</p>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="packages.html">Tour Packages</a></li>
+                    <li><a href="booking.html">Book a Tour</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Subscription -->
+            <div class="col">
+                <h4>Subscribe to Our Newsletter</h4>
+                <p>Stay updated with the latest tours, offers, and news by subscribing to our newsletter.</p>
+                <form action="subscribe" method="POST">
+                    <input type="email" name="email" placeholder="Enter your email" class="subscribe-input" required>
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Social Media Links -->
+        <div class="social-media">
+            <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="https://x.com/home" class="social-icon"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i> Instagram</a>
+           
+        </div>
+
+        <p class="footer-text">&copy; 2024 TravelMate. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Add Font Awesome CDN for social media icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+
+<script>
+    // script.js
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ===== Dynamic Gallery Loading =====
+    const galleryData = [
+        { title: "Beautiful Beach", img: "img/imng of gallery-1.jpg" },
+        { title: "Mountain Adventure", img: "img/img of gallery-2.jpg" },
+        { title: "Historical Landmark", img: "img/img of gallery-3.jpg" },
+        { title: "Tropical Island", img: "img/img of gallery-4.webp" },
+        { title: "City Escape", img: "img/img of gallery-5.jpg" },
+        { title: "Desert Safari", img: "img/img of gallery-6.avif" }
+    ];
+
+    const section = document.querySelector("section");
+    const container = document.createElement("div");
+    container.classList.add("gallery-grid");
+
+    galleryData.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("gallery-item");
+        div.innerHTML = `
+            <img src="${item.img}" alt="${item.title}">
+            <div class="overlay">
+                <h3>${item.title}</h3>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    section.appendChild(container);
+
+    // ===== Hover effect for gallery items =====
+    const galleryItems = document.querySelectorAll(".gallery-item");
+    galleryItems.forEach(item => {
+        item.addEventListener("mouseenter", () => {
+            item.querySelector(".overlay").style.opacity = "1";
+        });
+        item.addEventListener("mouseleave", () => {
+            item.querySelector(".overlay").style.opacity = "0";
+        });
+    });
+
+    // ===== Newsletter Subscription Alert =====
+    const subscribeForm = document.querySelector("form[action='subscribe']");
+    subscribeForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = subscribeForm.querySelector("input[name='email']").value;
+        if (email) {
+            alert(`Thank you for subscribing with ${email}!`);
+            subscribeForm.reset();
+        }
+    });
+
+    // ===== Sticky Navbar on Scroll =====
+    const navbar = document.querySelector(".navbar");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 100) {
+            navbar.classList.add("sticky");
+        } else {
+            navbar.classList.remove("sticky");
+        }
+    });
+
+});
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour and Travels Online Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">TravelMate</div>
+        <ul>
+             <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+    </nav>
+
+   
+  
+  
+
+<!-- Hero Section -->
+<header id="about-section">
+    <h1>About Us</h1>
+    <br><br>
+    <!-- <p>Get to know our travel agency, mission, and the team that makes your dream vacations come true!</p> -->
+</header>
+
+<!-- Mission Section -->
+<section>
+    <h2>Our Mission</h2>
+    <p>We aim to provide our customers with unforgettable travel experiences, tailored to their preferences and needs. Whether you're looking for a relaxing getaway or an adventurous trip, we're here to make it happen!</p>
+</section>
+
+<!-- Values Section -->
+<section>
+    <h2>Our Values</h2>
+    <div class="values">
+        <div>
+            <h3>Customer-Centric</h3>
+            <p>Our focus is always on our customers. We listen to your needs and deliver personalized travel experiences.</p>
+        </div>
+        <div>
+            <h3>Integrity</h3>
+            <p>We maintain the highest standards of honesty and transparency in everything we do.</p>
+        </div>
+        <div>
+            <h3>Excellence</h3>
+            <p>We strive for excellence, from the quality of our services to the attention to detail in every trip we design.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section>
+    <h2>Meet the Team</h2>
+    <div class="team">
+        <div>
+            <img src="img/img of about-1.webp" alt="Team Member">
+            <h3>John Doe</h3>
+            <p>Founder & CEO</p>
+        </div>
+        <div>
+            <img src="img/img of about-2.webp" alt="Team Member">
+            <h3>Jane Smith</h3>
+            <p>Travel Consultant</p>
+        </div>
+        <div>
+            <img src="img/img of about-3.webp" alt="Team Member">
+            <h3>Michael Lee</h3>
+            <p>Marketing Director</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section>
+    <h2>Get In Touch</h2>
+    <p>If you have any questions or want to know more about our services, don't hesitate to contact us.</p>
+    <a href="07-contact.html" class="cta-button">Contact Us</a>
+</section>
+
+    <br>
+
+   <!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <!-- Company Info -->
+            <div class="col">
+                <h4>About Us</h4>
+                <p>We are TravelMate, your reliable travel partner offering online bookings for tours, hotels, and adventure experiences around the world.</p>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="packages.html">Tour Packages</a></li>
+                    <li><a href="booking.html">Book a Tour</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Subscription -->
+            <div class="col">
+                <h4>Subscribe to Our Newsletter</h4>
+                <p>Stay updated with the latest tours, offers, and news by subscribing to our newsletter.</p>
+                <form action="subscribe" method="POST">
+                    <input type="email" name="email" placeholder="Enter your email" class="subscribe-input" required>
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Social Media Links -->
+        <div class="social-media">
+            <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="https://x.com/home" class="social-icon"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i> Instagram</a>
+           
+        </div>
+
+        <p class="footer-text">&copy; 2024 TravelMate. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Add Font Awesome CDN for social media icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+
+<script>
+    // script.js
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ===== Team Section Hover Effect =====
+    const teamMembers = document.querySelectorAll(".team div");
+
+    teamMembers.forEach(member => {
+        member.addEventListener("mouseenter", () => {
+            member.style.transform = "scale(1.05)";
+            member.style.transition = "all 0.3s ease";
+            member.style.boxShadow = "0 10px 20px rgba(0,0,0,0.2)";
+        });
+
+        member.addEventListener("mouseleave", () => {
+            member.style.transform = "scale(1)";
+            member.style.boxShadow = "none";
+        });
+    });
+
+    // ===== Smooth Scroll for "Contact Us" button =====
+    const contactButton = document.querySelector(".cta-button");
+    contactButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: document.body.scrollHeight, // scroll to bottom (footer/contact)
+            behavior: "smooth"
+        });
+    });
+
+    // ===== Newsletter Subscription Alert =====
+    const subscribeForm = document.querySelector("form[action='subscribe']");
+    subscribeForm.addEventListener("submit", (e) => {
+        e.preventDefault(); // Prevent actual submission
+        const email = subscribeForm.querySelector("input[name='email']").value;
+        if (email) {
+            alert(`Thank you for subscribing with ${email}!`);
+            subscribeForm.reset();
+        }
+    });
+
+    // ===== Sticky Navbar on Scroll =====
+    const navbar = document.querySelector(".navbar");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 100) {
+            navbar.classList.add("sticky");
+        } else {
+            navbar.classList.remove("sticky");
+        }
+    });
+
+});
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour and Travels Online Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">TravelMate</div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+    </nav>
+
+   
+  
+  
+<div id="signup-section">
+    <div id="signup-container">
+        <h2>Create an Account</h2>
+        <form action="signup.php" method="POST">
+            <div id="form-group">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div id="form-group">
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div id="form-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <div id="form-group">
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            </div>
+            <div id="form-group">
+                <label>
+                    <input type="checkbox" name="terms" required> I agree to the <a href="12-terms&cndt.html">Terms and Conditions</a>
+                </label>
+            </div>
+            <div id="form-group">
+                <button type="submit">Sign Up</button>
+            </div>
+            <div id="links-group">
+                <p style="color: black;">Already have an account? <a href="08-signin.html">Sign In</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+    <br>
+
+   <!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <!-- Company Info -->
+            <div class="col">
+                <h4>About Us</h4>
+                <p>We are TravelMate, your reliable travel partner offering online bookings for tours, hotels, and adventure experiences around the world.</p>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="packages.html">Tour Packages</a></li>
+                    <li><a href="booking.html">Book a Tour</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Subscription -->
+            <div class="col">
+                <h4>Subscribe to Our Newsletter</h4>
+                <p>Stay updated with the latest tours, offers, and news by subscribing to our newsletter.</p>
+                <form action="subscribe" method="POST">
+                    <input type="email" name="email" placeholder="Enter your email" class="subscribe-input" required>
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Social Media Links -->
+        <div class="social-media">
+            <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="https://x.com/home" class="social-icon"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i> Instagram</a>
+           
+        </div>
+
+        <p class="footer-text">&copy; 2024 TravelMate. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Add Font Awesome CDN for social media icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+
+</body>
+</html>
+

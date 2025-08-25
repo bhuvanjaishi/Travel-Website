@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour and Travels Online Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">TravelMate</div>
+        <ul>
+           <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+    </nav>
+<br>
+   
+  
+  
+<div id="booking-section">
+    <div class="booking-container">
+        <h1 class="booking-title">Book Your Adventure</h1>
+        <form action="booking.php" method="POST" class="booking-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="destination">Destination</label>
+                <select id="destination" name="destination" required>
+                    <option value="">--Select Destination--</option>
+                    <option value="paris">Paris</option>
+                    <option value="new_york">New York</option>
+                    <option value="tokyo">Tokyo</option>
+                    <option value="sydney">Sydney</option>
+                    <option value="india">India</option>
+                    <option value="america">America</option>
+
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="date">Travel Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Travel Time</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="people">Number of People</label>
+                <input type="number" id="people" name="people" min="1" placeholder="Enter number of people" required>
+            </div>
+            <div class="form-group">
+                <label for="comments">Special Requests</label>
+                <textarea id="comments" name="comments" placeholder="Any special requests or notes"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Book Now</button>
+        </form>
+    </div>
+</div>
+    <br>
+
+    <!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <!-- Company Info -->
+            <div class="col">
+                <h4>About Us</h4>
+                <p>We are TravelMate, your reliable travel partner offering online bookings for tours, hotels, and adventure experiences around the world.</p>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="packages.html">Tour Packages</a></li>
+                    <li><a href="booking.html">Book a Tour</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+            <!-- Newsletter Subscription -->
+            <div class="col">
+                <h4>Subscribe to Our Newsletter</h4>
+                <p>Stay updated with the latest tours, offers, and news by subscribing to our newsletter.</p>
+                <form action="subscribe" method="POST">
+                    <input type="email" name="email" placeholder="Enter your email" class="subscribe-input" required>
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Social Media Links -->
+        <div class="social-media">
+            <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="https://x.com/home" class="social-icon"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i> Instagram</a>
+           
+        </div>
+
+        <p class="footer-text">&copy; 2024 TravelMate. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Add Font Awesome CDN for social media icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+    // ===== Dynamic Destination Options =====
+    const destinations = ["Paris", "New York", "Tokyo", "Sydney", "India", "America"];
+    const destinationSelect = document.querySelector("#destination");
+
+    destinations.forEach(dest => {
+        const option = document.createElement("option");
+        option.value = dest.toLowerCase().replace(" ", "_");
+        option.textContent = dest;
+        destinationSelect.appendChild(option);
+    });
+
+    // ===== Booking Form Submission =====
+    const bookingForm = document.querySelector(".booking-form");
+    bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault(); // Prevent actual submission
+
+        const name = document.querySelector("#name").value;
+        const email = document.querySelector("#email").value;
+        const destination = destinationSelect.value;
+
+        if(name && email && destination) {
+            alert(`Thank you, ${name}! Your booking to "${destination}" has been received. We will contact you at ${email}.`);
+            bookingForm.reset();
+        } else {
+            alert("Please fill in all required fields.");
+        }
+    });
+
+});
+
+</script>
+</body>
+</html>
+
